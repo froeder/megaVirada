@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-ink-950 text-emerald-50 font-sans antialiased;
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+      radial-gradient(700px 450px at 100% 0%, rgba(212, 167, 44, 0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type='range'] { accent-color: #d4a72c; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-emerald-400/15 bg-ink-800/70 backdrop-blur-sm shadow-lg shadow-black/30; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none; }
+  .btn-gold { @apply btn text-ink-950 bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 hover:brightness-110 shadow-md shadow-gold-500/20; }
+  .btn-emerald { @apply btn bg-emerald-600 text-white hover:bg-emerald-500; }
+  .btn-ghost { @apply btn border border-emerald-400/25 text-emerald-100 hover:bg-emerald-400/10; }
+  .input { @apply w-full rounded-xl border border-emerald-400/20 bg-ink-900 px-3 py-2 text-sm text-emerald-50 placeholder:text-emerald-200/30 focus:outline-none focus:ring-2 focus:ring-gold-400/60; }
+  .label { @apply text-xs font-medium uppercase tracking-wider text-emerald-200/60; }
+  .gold-text { @apply bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer; }
+}
+
+.ball {
+  background: radial-gradient(circle at 32% 28%, #6ee7b7 0%, #10b981 38%, #047857 80%, #064e3b 100%);
+  box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+.ball-gold {
+  background: radial-gradient(circle at 32% 28%, #fff1b8 0%, #e8c658 40%, #b08a1d 85%, #7a5c0c 100%);
+  color: #2a1d00;
+}

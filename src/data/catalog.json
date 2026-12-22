@@ -1,0 +1,580 @@
+[
+  {
+    "id": "iphone",
+    "name": "iPhone 16 Pro Max",
+    "category": "Tech & Setup",
+    "price": 12000,
+    "queries": [
+      "iPhone 16 Pro Max",
+      "iPhone 15 Pro Max",
+      "iPhone 14 Pro"
+    ]
+  },
+  {
+    "id": "macbook",
+    "name": "MacBook Pro M4 Max",
+    "category": "Tech & Setup",
+    "price": 35000,
+    "queries": [
+      "MacBook Pro M1",
+      "MacBook Pro 2021",
+      "MacBook Pro 14",
+      "MacBook Pro"
+    ]
+  },
+  {
+    "id": "pc-gamer",
+    "name": "PC Gamer Ultra RTX 5090",
+    "category": "Tech & Setup",
+    "price": 45000,
+    "queries": [
+      "gaming PC",
+      "gaming computer",
+      "PC case RGB"
+    ]
+  },
+  {
+    "id": "setup-streaming",
+    "name": "Setup de streaming completo",
+    "category": "Tech & Setup",
+    "price": 38000,
+    "queries": [
+      "streaming setup",
+      "gaming desk setup",
+      "podcast studio"
+    ],
+    "categories": [
+      "Podcasting",
+      "Streaming media",
+      "Gaming setups"
+    ]
+  },
+  {
+    "id": "tv-oled",
+    "name": "TV OLED 85\"",
+    "category": "Tech & Setup",
+    "price": 40000,
+    "queries": [
+      "LG OLED TV",
+      "OLED television living room",
+      "OLED TV"
+    ]
+  },
+  {
+    "id": "fone-premium",
+    "name": "Fone premium com cancelamento de ruído",
+    "category": "Tech & Setup",
+    "price": 2800,
+    "accessible": true,
+    "queries": [
+      "Sony WH-1000XM4",
+      "WH-1000XM5",
+      "Bose QuietComfort",
+      "headphones"
+    ]
+  },
+  {
+    "id": "console",
+    "name": "PlayStation 5 Pro",
+    "category": "Tech & Setup",
+    "price": 5500,
+    "accessible": true,
+    "queries": [
+      "PlayStation 5",
+      "PS5",
+      "Sony PlayStation 5 console"
+    ],
+    "categories": [
+      "PlayStation 5 models",
+      "PlayStation 5 Digital Edition"
+    ]
+  },
+  {
+    "id": "apple-watch",
+    "name": "Apple Watch Ultra",
+    "category": "Tech & Setup",
+    "price": 9000,
+    "accessible": true,
+    "queries": [
+      "Apple Watch Ultra",
+      "Apple Watch",
+      "smartwatch wrist"
+    ]
+  },
+  {
+    "id": "camera",
+    "name": "Câmera mirrorless Sony A7 IV",
+    "category": "Tech & Setup",
+    "price": 18000,
+    "queries": [
+      "Sony Alpha 7 IV",
+      "Sony A7 camera",
+      "mirrorless camera"
+    ]
+  },
+  {
+    "id": "drone",
+    "name": "Drone DJI Mavic 3",
+    "category": "Tech & Setup",
+    "price": 14000,
+    "queries": [
+      "DJI Mavic 3",
+      "DJI Mavic drone",
+      "quadcopter drone"
+    ]
+  },
+  {
+    "id": "rolex",
+    "name": "Rolex Daytona",
+    "category": "Relógios & Moda de Luxo",
+    "price": 380000,
+    "queries": [
+      "Rolex Daytona",
+      "Rolex Cosmograph Daytona wristwatch",
+      "Rolex watch"
+    ]
+  },
+  {
+    "id": "patek",
+    "name": "Patek Philippe Nautilus",
+    "category": "Relógios & Moda de Luxo",
+    "price": 1200000,
+    "queries": [
+      "Patek Philippe Nautilus",
+      "Patek Philippe watch",
+      "Patek Philippe"
+    ]
+  },
+  {
+    "id": "bolsa-grife",
+    "name": "Bolsa de grife Hermès Birkin",
+    "category": "Relógios & Moda de Luxo",
+    "price": 250000,
+    "queries": [
+      "Hermès Birkin",
+      "Birkin",
+      "Hermes handbag",
+      "Louis Vuitton handbag"
+    ]
+  },
+  {
+    "id": "guarda-roupa",
+    "name": "Guarda-roupa completo de luxo",
+    "category": "Relógios & Moda de Luxo",
+    "price": 500000,
+    "queries": [
+      "walk-in closet luxury wardrobe",
+      "luxury walk-in closet",
+      "wardrobe clothes closet"
+    ]
+  },
+  {
+    "id": "tenis-raro",
+    "name": "Tênis raro de colecionador",
+    "category": "Relógios & Moda de Luxo",
+    "price": 45000,
+    "queries": [
+      "Air Jordan 1 Retro High",
+      "Air Jordan sneakers",
+      "Nike Air Jordan"
+    ]
+  },
+  {
+    "id": "perfume",
+    "name": "Perfume importado",
+    "category": "Relógios & Moda de Luxo",
+    "price": 1200,
+    "accessible": true,
+    "queries": [
+      "perfume bottle luxury",
+      "perfume bottle",
+      "fragrance bottle"
+    ]
+  },
+  {
+    "id": "porsche",
+    "name": "Porsche 911 GT3",
+    "category": "Carros & Motos",
+    "price": 2100000,
+    "queries": [
+      "Porsche 911 GT3",
+      "Porsche 911 GT3 RS",
+      "Porsche 911"
+    ]
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari SF90 Stradale",
+    "category": "Carros & Motos",
+    "price": 6500000,
+    "queries": [
+      "Ferrari SF90 Stradale",
+      "Ferrari SF90",
+      "Ferrari supercar"
+    ]
+  },
+  {
+    "id": "urus",
+    "name": "Lamborghini Urus",
+    "category": "Carros & Motos",
+    "price": 4200000,
+    "queries": [
+      "Lamborghini Urus",
+      "Lamborghini Urus Performante",
+      "Lamborghini SUV"
+    ]
+  },
+  {
+    "id": "suv-blindado",
+    "name": "SUV blindado",
+    "category": "Carros & Motos",
+    "price": 950000,
+    "queries": [
+      "armored Mercedes",
+      "armoured Land Cruiser",
+      "Chevrolet Suburban",
+      "Mercedes G-Class"
+    ]
+  },
+  {
+    "id": "bmw-s1000rr",
+    "name": "BMW S1000RR",
+    "category": "Carros & Motos",
+    "price": 140000,
+    "queries": [
+      "BMW S 1000 RR",
+      "BMW S1000RR motorcycle",
+      "BMW superbike"
+    ]
+  },
+  {
+    "id": "ducati",
+    "name": "Ducati Panigale V4",
+    "category": "Carros & Motos",
+    "price": 210000,
+    "queries": [
+      "Ducati Panigale V4",
+      "Ducati Panigale",
+      "Ducati motorcycle"
+    ]
+  },
+  {
+    "id": "mansao-sp",
+    "name": "Mansão em São Paulo",
+    "category": "Imóveis & Lazer",
+    "price": 45000000,
+    "queries": [
+      "mansion",
+      "luxury house",
+      "Beverly Hills mansion",
+      "villa pool"
+    ],
+    "categories": [
+      "Mansions in California",
+      "Mansions in the United States"
+    ]
+  },
+  {
+    "id": "cobertura",
+    "name": "Cobertura em frente à praia",
+    "category": "Imóveis & Lazer",
+    "price": 18000000,
+    "queries": [
+      "Balneário Camboriú",
+      "Copacabana prédios praia",
+      "beachfront apartment"
+    ]
+  },
+  {
+    "id": "fazenda",
+    "name": "Fazenda",
+    "category": "Imóveis & Lazer",
+    "price": 25000000,
+    "queries": [
+      "fazenda Brasil",
+      "fazenda café",
+      "fazenda gado"
+    ],
+    "categories": [
+      "Fazenda do Leitão",
+      "Fazenda Fonte Limpa",
+      "Fazenda Carreiras"
+    ]
+  },
+  {
+    "id": "casa-campo",
+    "name": "Casa no campo",
+    "category": "Imóveis & Lazer",
+    "price": 1800000,
+    "accessible": true,
+    "queries": [
+      "casa de campo",
+      "country house",
+      "chalet",
+      "cottage"
+    ]
+  },
+  {
+    "id": "ilha",
+    "name": "Ilha particular",
+    "category": "Imóveis & Lazer",
+    "price": 60000000,
+    "queries": [
+      "private island",
+      "tropical island",
+      "Maldives island",
+      "island resort"
+    ],
+    "categories": [
+      "Private islands",
+      "Private island resorts"
+    ]
+  },
+  {
+    "id": "iate",
+    "name": "Iate de luxo",
+    "category": "Imóveis & Lazer",
+    "price": 30000000,
+    "queries": [
+      "luxury motor yacht",
+      "superyacht",
+      "yacht"
+    ]
+  },
+  {
+    "id": "jatinho",
+    "name": "Jatinho executivo",
+    "category": "Imóveis & Lazer",
+    "price": 80000000,
+    "queries": [
+      "Gulfstream G650",
+      "Gulfstream G550",
+      "Embraer Phenom 300",
+      "Learjet 45"
+    ]
+  },
+  {
+    "id": "volta-mundo",
+    "name": "Volta ao mundo de primeira classe",
+    "category": "Experiências & Outros",
+    "price": 350000,
+    "queries": [
+      "first class suite",
+      "first class cabin",
+      "Singapore Airlines Suites"
+    ]
+  },
+  {
+    "id": "viagem-fds",
+    "name": "Viagem nacional de fim de semana",
+    "category": "Experiências & Outros",
+    "price": 4500,
+    "accessible": true,
+    "queries": [
+      "Pousada Búzios beach",
+      "Arraial do Cabo beach",
+      "Brazilian beach"
+    ]
+  },
+  {
+    "id": "doacao-ong",
+    "name": "Doação para ONGs",
+    "category": "Experiências & Outros",
+    "price": 100000,
+    "queries": [
+      "volunteers donation charity food",
+      "volunteers helping community",
+      "charity volunteers"
+    ]
+  },
+  {
+    "id": "negocio-proprio",
+    "name": "Investimento em negócio próprio",
+    "category": "Experiências & Outros",
+    "price": 500000,
+    "queries": [
+      "coffee shop interior",
+      "small business owner shop",
+      "cafe interior"
+    ]
+  },
+  {
+    "id": "reveillon",
+    "name": "Festa de Réveillon privada",
+    "category": "Experiências & Outros",
+    "price": 150000,
+    "queries": [
+      "New Year's Eve fireworks Copacabana",
+      "Réveillon fireworks Brazil",
+      "fireworks New Year"
+    ]
+  },
+  {
+    "id": "bike",
+    "name": "Mountain bike profissional",
+    "category": "Experiências & Outros",
+    "price": 3800,
+    "accessible": true,
+    "queries": [
+      "mountain bike",
+      "mountain bike trail",
+      "bicycle mountain"
+    ]
+  },
+  {
+    "id": "jantar",
+    "name": "Jantar em restaurante estrelado",
+    "category": "Experiências & Outros",
+    "price": 1800,
+    "accessible": true,
+    "queries": [
+      "fine dining plated dish",
+      "gourmet restaurant dish",
+      "fine dining restaurant"
+    ]
+  },
+  {
+    "id": "disney",
+    "name": "Viagem para a Disney (família, 10 dias)",
+    "price": 60000,
+    "queries": [
+      "Cinderella Castle Magic Kingdom",
+      "Magic Kingdom Walt Disney World",
+      "Disneyland castle"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "maldivas",
+    "name": "Maldivas em bangalô sobre a água",
+    "price": 120000,
+    "queries": [
+      "overwater bungalows Maldives",
+      "Maldives bungalow lagoon",
+      "Maldives resort"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "euro-trip",
+    "name": "Euro trip de 30 dias",
+    "price": 90000,
+    "queries": [
+      "Eiffel Tower Paris",
+      "Colosseum Rome",
+      "Santorini Oia"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "safari",
+    "name": "Safári na África",
+    "price": 85000,
+    "queries": [
+      "safari lions Serengeti",
+      "African safari elephants",
+      "Masai Mara safari"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora boreal na Islândia",
+    "price": 35000,
+    "queries": [
+      "aurora borealis Iceland",
+      "northern lights Iceland",
+      "aurora borealis"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "nova-york",
+    "name": "Réveillon em Nova York",
+    "price": 45000,
+    "queries": [
+      "Times Square New Year",
+      "Times Square New York",
+      "Manhattan skyline"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "cruzeiro",
+    "name": "Cruzeiro pelo Mediterrâneo",
+    "price": 48000,
+    "queries": [
+      "cruise ship Mediterranean",
+      "MSC cruise ship",
+      "cruise ship"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "esqui",
+    "name": "Esqui nos Alpes suíços",
+    "price": 55000,
+    "queries": [
+      "skiing Zermatt Matterhorn",
+      "Swiss Alps ski resort",
+      "skiing Alps"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "f1",
+    "name": "Paddock Club do GP de Interlagos (F1)",
+    "price": 25000,
+    "queries": [
+      "Interlagos Formula 1 Grand Prix",
+      "Formula 1 car Interlagos",
+      "Formula One car"
+    ],
+    "category": "Experiências & Outros",
+    "categories": [
+      "Mercedes AMG F1 W09 EQ Power+",
+      "Red Bull RB14",
+      "Ferrari SF71H"
+    ]
+  },
+  {
+    "id": "noronha",
+    "name": "Mergulho em Fernando de Noronha",
+    "price": 14000,
+    "queries": [
+      "Fernando de Noronha Baía do Sancho",
+      "Fernando de Noronha",
+      "Noronha beach"
+    ],
+    "category": "Experiências & Outros",
+    "categories": [
+      "Fernando de Noronha",
+      "Baía do Sancho",
+      "Beaches of Fernando de Noronha"
+    ]
+  },
+  {
+    "id": "spa",
+    "name": "Fim de semana em resort com spa",
+    "price": 9000,
+    "accessible": true,
+    "queries": [
+      "resort spa pool",
+      "spa hotel pool",
+      "luxury hotel pool"
+    ],
+    "category": "Experiências & Outros"
+  },
+  {
+    "id": "balao",
+    "name": "Passeio de balão na Capadócia",
+    "price": 3500,
+    "accessible": true,
+    "queries": [
+      "hot air balloons Cappadocia",
+      "Cappadocia balloons",
+      "hot air balloon"
+    ],
+    "category": "Experiências & Outros"
+  }
+]

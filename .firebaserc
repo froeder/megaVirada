@@ -1,0 +1,6 @@
+{
+  "projects": { "default": "frojho" },
+  "targets": {
+    "frojho": { "hosting": { "mega-da-virada-27": ["mega-da-virada-27"] } }
+  }
+}
