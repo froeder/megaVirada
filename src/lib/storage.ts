@@ -1,4 +1,4 @@
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, where } from 'firebase/firestore'
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, query, setDoc, where } from 'firebase/firestore'
 import { COL, db } from './firebase'
 
 /** Persistência com Firestore (quando configurado) e fallback transparente em localStorage. */
@@ -38,41 +38,36 @@ export interface SavedGame {
 }
 
 export async function listGames(): Promise<SavedGame[]> {
-  const local = lsGet<SavedGame[]>('jogos', [])
-  if (!db) return local
+  if (!db) return lsGet<SavedGame[]>('jogos', [])
   try {
     const snap = await getDocs(query(collection(db, COL.jogos), where('deviceId', '==', deviceId())))
     const remote = snap.docs.map((d) => ({ ...(d.data() as Omit<SavedGame, 'id'>), id: d.id }))
-    return remote.sort((a, b) => b.criadoEm - a.criadoEm)
+    // mantém os jogos que só existem neste aparelho (gravação remota recusada ou ainda pendente);
+    // o local é lido depois da consulta para incluir o que foi salvo enquanto ela rodava
+    const ids = new Set(remote.map((g) => g.id))
+    const localOnly = lsGet<SavedGame[]>('jogos', []).filter((g) => !ids.has(g.id))
+    return [...remote, ...localOnly].sort((a, b) => b.criadoEm - a.criadoEm)
   } catch (e) {
     console.warn('[firestore] listGames', e)
-    return local
+    return lsGet<SavedGame[]>('jogos', [])
   }
 }
 
+/**
+ * Grava primeiro no aparelho e envia ao Firestore sem aguardar: a Promise de escrita só resolve
+ * com a confirmação do servidor, o que offline pode nunca acontecer.
+ */
 export async function saveGame(g: Omit<SavedGame, 'id'>): Promise<SavedGame> {
-  let saved: SavedGame = { ...g, id: crypto.randomUUID() }
-  if (db) {
-    try {
-      const ref = await addDoc(collection(db, COL.jogos), { ...g, deviceId: deviceId() })
-      saved = { ...g, id: ref.id }
-    } catch (e) {
-      console.warn('[firestore] saveGame', e)
-    }
-  }
+  const ref = db ? doc(collection(db, COL.jogos)) : null
+  const saved: SavedGame = { ...g, id: ref ? ref.id : crypto.randomUUID() }
   lsSet('jogos', [saved, ...lsGet<SavedGame[]>('jogos', [])])
+  if (ref) setDoc(ref, { ...g, deviceId: deviceId() }).catch((e) => console.warn('[firestore] saveGame', e))
   return saved
 }
 
 export async function removeGame(id: string) {
   lsSet('jogos', lsGet<SavedGame[]>('jogos', []).filter((g) => g.id !== id))
-  if (db) {
-    try {
-      await deleteDoc(doc(db, COL.jogos, id))
-    } catch (e) {
-      console.warn('[firestore] removeGame', e)
-    }
-  }
+  if (db) deleteDoc(doc(db, COL.jogos, id)).catch((e) => console.warn('[firestore] removeGame', e))
 }
 
 /** Estatísticas atualizadas: documento `atual` em estatisticas_megasena_mdv27 → { freq: number[60], concursos } */
