@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { toBlob, toPng } from 'html-to-image'
 import { useApp } from '../context/AppContext'
+import { maxAffordable } from '../lib/cart'
 import { saveSimulation } from '../lib/storage'
 import { brl, pct } from '../utils/format'
 import ExportCard from './ExportCard'
@@ -100,7 +101,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
                 <p className="truncate text-sm font-bold">{l.name}</p>
                 <p className="text-xs text-emerald-100/60">{brl(l.price)} un.</p>
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <Stepper size="sm" min={1} max={99} value={l.qty} onChange={(q) => app.setQty(l.id, q)} label={`Quantidade de ${l.name}`} />
+                  <Stepper size="sm" min={1} max={app.lockOver ? Math.min(99, l.qty + maxAffordable(l.price, app.remaining)) : 99} value={l.qty} onChange={(q) => app.setQty(l.id, q)} label={`Quantidade de ${l.name}`} />
                   <span className="text-sm font-extrabold tabular-nums text-gold-300">{brl(l.price * l.qty)}</span>
                 </div>
               </div>
