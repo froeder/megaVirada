@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { toBlob, toPng } from 'html-to-image'
+import { toPng } from 'html-to-image'
 import { useApp } from '../context/AppContext'
 import { maxAffordable } from '../lib/cart'
 import { saveSimulation } from '../lib/storage'
@@ -17,6 +17,18 @@ async function render<T>(fn: (opts: object) => Promise<T>): Promise<T> {
     // fontes web remotas podem falhar por CORS: tenta de novo sem embutir fontes
     return await fn({ ...base, skipFonts: true })
   }
+}
+
+const FILE_NAME = 'meu-carrinho-mega-da-virada-2027.png'
+
+/**
+ * Converte o PNG já gerado em arquivo sem nenhum `await`: navigator.share e a área de transferência
+ * só funcionam logo após o toque, e renderizar o card de novo (ou usar fetch) pode estourar esse prazo.
+ */
+function dataUrlToFile(url: string): File {
+  const bin = atob(url.slice(url.indexOf(',') + 1))
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0))
+  return new File([bytes], FILE_NAME, { type: 'image/png' })
 }
 
 export default function CartDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -50,26 +62,25 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
   const download = (url: string) => {
     const a = document.createElement('a')
     a.href = url
-    a.download = 'meu-carrinho-mega-da-virada-2027.png'
+    a.download = FILE_NAME
     a.click()
   }
 
-  const getBlob = async () => (cardRef.current ? render((o) => toBlob(cardRef.current!, o)) : null)
-
-  const share = async () => {
-    const blob = await getBlob()
-    if (!blob) return
-    const file = new File([blob], 'meu-carrinho-mega-da-virada-2027.png', { type: 'image/png' })
-    if (navigator.canShare?.({ files: [file] })) {
-      try {
+  const share = async (url: string) => {
+    try {
+      const file = dataUrlToFile(url)
+      if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: 'Meu Carrinho da Mega da Virada 2027' })
-      } catch {
-        /* cancelado */
-      }
-    } else if (navigator.clipboard && 'ClipboardItem' in window) {
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
-      flash('Imagem copiada!')
-    } else flash('Compartilhar não suportado — use Baixar')
+      } else if (navigator.clipboard && 'ClipboardItem' in window) {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': file })])
+        flash('Imagem copiada!')
+      } else flash('Compartilhar não suportado — use Baixar')
+    } catch (e) {
+      // fechar a folha de compartilhamento não é erro
+      if (e instanceof DOMException && e.name === 'AbortError') return
+      console.error(e)
+      flash('Não foi possível compartilhar — use Baixar')
+    }
   }
 
   const saveSim = async () => {
@@ -138,7 +149,7 @@ export default function CartDrawer({ open, onClose }: { open: boolean; onClose: 
           <img src={preview} alt="Pré-visualização do carrinho" className="max-h-[70vh] w-auto max-w-full rounded-2xl border border-gold-400/40" />
           <div className="flex flex-wrap justify-center gap-2">
             <button className="btn-gold" onClick={() => download(preview)}>Baixar .png</button>
-            <button className="btn-emerald" onClick={share}>Compartilhar / copiar</button>
+            <button className="btn-emerald" onClick={() => share(preview)}>Compartilhar / copiar</button>
             <button className="btn-ghost" onClick={() => setPreview(null)}>Voltar</button>
           </div>
           <p className="text-xs text-gold-300" role="status">{msg}</p>
