@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { DEFAULT_RATES, products, type Rates } from '../lib/finance'
 import { fetchOfficialRates, type OfficialRates } from '../lib/bcb'
 import { lsGet, lsSet } from '../lib/storage'
+import { maxAffordable } from '../lib/cart'
 
 export type Tier = 'sena' | 'quina' | 'quadra'
 
@@ -77,6 +78,9 @@ interface Ctx extends Persisted {
 const AppCtx = createContext<Ctx | null>(null)
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n))
 
+const balanceOf = (s: Persisted) => (s.values[s.tier] / clamp(Math.round(s.people) || 1, 1, 100)) * (1 - s.reservePct / 100)
+const spentOf = (cart: CartLine[]) => cart.reduce((sum, l) => sum + l.price * l.qty, 0)
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<Persisted>(() => {
     const s = lsGet<Partial<Persisted>>('app', {})
@@ -112,8 +116,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const raw = state.values[state.tier]
     const people = clamp(Math.round(state.people) || 1, 1, 100)
     const share = raw / people
-    const balance = share * (1 - state.reservePct / 100)
-    const spent = state.cart.reduce((s, l) => s + l.price * l.qty, 0)
+    const balance = balanceOf(state)
+    const spent = spentOf(state.cart)
     const cdi = products(state.rates).find((p) => p.key === 'cdi')!
     const rate = Math.pow(1 + cdi.annual, 1 / 12) - 1
     const tierLabel = TIERS.find((t) => t.id === state.tier)!.label
@@ -139,6 +143,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLockOver: (lockOver) => patch({ lockOver }),
       addToCart: (line, qty) =>
         setState((s) => {
+          if (s.lockOver && qty > maxAffordable(line.price, balanceOf(s) - spentOf(s.cart))) return s
           const exists = s.cart.find((l) => l.id === line.id)
           const cart = exists
             ? s.cart.map((l) => (l.id === line.id ? { ...l, qty: l.qty + qty } : l))
@@ -146,10 +151,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
           return { ...s, cart }
         }),
       setQty: (id, qty) =>
-        setState((s) => ({
-          ...s,
-          cart: qty <= 0 ? s.cart.filter((l) => l.id !== id) : s.cart.map((l) => (l.id === id ? { ...l, qty } : l)),
-        })),
+        setState((s) => {
+          if (qty <= 0) return { ...s, cart: s.cart.filter((l) => l.id !== id) }
+          const cart = s.cart.map((l) => {
+            if (l.id !== id) return l
+            // com a trava, aumentar só até onde o saldo alcança; diminuir é sempre permitido
+            const limit = s.lockOver ? l.qty + maxAffordable(l.price, balanceOf(s) - spentOf(s.cart)) : Infinity
+            return { ...l, qty: Math.min(qty, limit) }
+          })
+          return { ...s, cart }
+        }),
       removeLine: (id) => setState((s) => ({ ...s, cart: s.cart.filter((l) => l.id !== id) })),
       clearCart: () => patch({ cart: [] }),
     }

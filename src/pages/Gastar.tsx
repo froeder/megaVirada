@@ -5,6 +5,7 @@ import RemainingYield from '../components/RemainingYield'
 import { Stepper } from '../components/ui'
 import { useApp } from '../context/AppContext'
 import { CATALOG, CATEGORIES, type CatalogItem } from '../data/catalog'
+import { maxAffordable } from '../lib/cart'
 import { brl, brlCompact, pct } from '../utils/format'
 
 function ItemCard({ item }: { item: CatalogItem }) {
@@ -12,7 +13,7 @@ function ItemCard({ item }: { item: CatalogItem }) {
   const [qty, setQty] = useState(1)
   const total = item.price * qty
   const missing = total - Math.max(0, app.remaining)
-  const fits = total <= app.remaining
+  const fits = qty <= maxAffordable(item.price, app.remaining)
   const blocked = !fits && app.lockOver
   return (
     <article className={`card flex flex-col overflow-hidden transition ${fits ? 'ring-1 ring-emerald-400/30' : ''}`}>
@@ -54,12 +55,13 @@ function CustomItem() {
   const [price, setPrice] = useState('')
   const [qty, setQty] = useState(1)
   const ok = name.trim() && Number(price) > 0
+  const blocked = app.lockOver && Number(price) > 0 && qty > maxAffordable(Number(price), app.remaining)
   return (
     <form
       className="card grid gap-3 p-4 sm:grid-cols-[1fr_9rem_auto_auto] sm:items-end"
       onSubmit={(e) => {
         e.preventDefault()
-        if (!ok) return
+        if (!ok || blocked) return
         app.addToCart({ id: `custom-${Date.now()}`, name: name.trim(), category: 'Personalizado', price: Number(price) }, qty)
         setName('')
         setPrice('')
@@ -69,7 +71,7 @@ function CustomItem() {
       <label><span className="label">Item personalizado</span><input className="input mt-1" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Quitar o financiamento" /></label>
       <label><span className="label">Preço (R$)</span><input className="input mt-1" type="number" min={0} step="any" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} /></label>
       <Stepper min={1} max={99} value={qty} onChange={setQty} label="Quantidade do item personalizado" />
-      <button className="btn-emerald" disabled={!ok}>Adicionar</button>
+      <button className="btn-emerald" disabled={!ok || blocked}>{blocked ? 'Saldo insuficiente' : 'Adicionar'}</button>
     </form>
   )
 }
